@@ -82,7 +82,7 @@ class AuthController < ApplicationController
       uid: auth.uid,
       name: auth.info.name,
       email: auth.info.email,
-      avatar: URI.parse(process_uri("http://graph.facebook.com/v10.0/#{auth.uid}/picture?height=500&width=500")),
+      avatar: URI.parse(process_uri("https://graph.facebook.com/v25.0/#{auth.uid}/picture?height=500&width=500")),
       password_digest: SecureRandom.urlsafe_base64,
       oauth_token: auth.credentials.token,
       oauth_token_expires_at: Time.at(auth.credentials.expires_at)
