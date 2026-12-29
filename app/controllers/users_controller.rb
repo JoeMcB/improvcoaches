@@ -21,7 +21,7 @@ class UsersController < ApplicationController
       @users = @users.order('schedules.updated_at desc')
     end
     
-    @users = @users.paginate(page: params[:page], per_page: 10)
+    @users = @users.paginate(page: [params[:page].to_i, 1].max, per_page: 10)
 
     respond_to do |format|
       format.html # index.html.erb
@@ -120,7 +120,10 @@ class UsersController < ApplicationController
   # POST /users
   # POST /users.json
   def create
-    @user = User.new(params[:user].permit(user_allowed_attributes << 'name'))
+    user_params = params[:user]
+    return head :bad_request unless user_params.is_a?(ActionController::Parameters)
+
+    @user = User.new(user_params.permit(user_allowed_attributes << 'name'))
 
     @user.city = current_city
 
@@ -166,8 +169,11 @@ class UsersController < ApplicationController
         updated = true
       end
     else
-      @user.avatar.attach(params[:user][:avatar]) if params[:user][:avatar].present?
-      updated = @user.update(params[:user].permit(user_allowed_attributes))
+      user_params = params[:user]
+      return head :bad_request unless user_params.is_a?(ActionController::Parameters)
+
+      @user.avatar.attach(user_params[:avatar]) if user_params[:avatar].present?
+      updated = @user.update(user_params.permit(user_allowed_attributes))
     end
 
     respond_to do |format|

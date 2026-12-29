@@ -26,7 +26,7 @@ class SearchController < ApplicationController
           @users = @users.joins(:schedule).order("schedules.updated_at DESC")
         end
 
-        @users = @users.paginate(per_page: 10, page: params[:page])
+        @users = @users.paginate(per_page: 10, page: [params[:page].to_i, 1].max)
       end
     end
 
