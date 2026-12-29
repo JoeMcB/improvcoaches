@@ -5,7 +5,7 @@ class SpacesController < ApplicationController
   before_action :require_admin, except: [:index, :show]
 
   def index
-    @spaces = current_city.spaces.paginate(page: params[:page], per_page: 10)
+    @spaces = current_city.spaces.paginate(page: [params[:page].to_i, 1].max, per_page: 10)
 
     respond_to do |format|
       format.html # index.html.erb
